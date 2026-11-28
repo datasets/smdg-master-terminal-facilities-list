@@ -94,5 +94,11 @@
   "has_solutions": [
     "global-country-region-reference-data",
     "logistics"
-  ]
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }
