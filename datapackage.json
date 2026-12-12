@@ -1,7 +1,7 @@
 {
   "name": "smdg-master-terminal-facilities-list",
-  "title": "SMDG Master Terminal Facilities List",
-  "description": "Code list for terminal facilities built as an extension to UN/LOCODE, sourced from https://github.com/smdg-org/Terminal-Code-List",
+  "title": "Port Terminal Codes (SMDG)",
+  "description": "Japan has 110 port terminals listed, more than any other country, ahead of China (88) and the United States (78). The list gives codes for about 1,260 terminals at 740 ports in 163 countries and territories, used with UN/LOCODE in shipping messages; it is maintained by SMDG.",
   "homepage": "http://smdg.org/index.php/smdg-code-lists/",
   "version": "20261202",
   "licenses": [
@@ -100,5 +100,760 @@
     "refresh": "quarterly",
     "workflow": ".github/workflows/actions.yml"
   },
-  "status": "monitored"
+  "status": "monitored",
+  "views": [
+    {
+      "name": "terminals-by-country",
+      "title": "Japan has more port terminals than any other country",
+      "resources": [
+        "smdg-master-terminal-facilities-list"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "isValid(datum.UNLOCODE) && datum.UNLOCODE !== ''"
+          },
+          {
+            "calculate": "substring(datum.UNLOCODE, 0, 2)",
+            "as": "code"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "terminals"
+              }
+            ],
+            "groupby": [
+              "code"
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "terminals",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 10"
+          },
+          {
+            "lookup": "code",
+            "from": {
+              "data": {
+                "values": [
+                  {
+                    "code": "AE",
+                    "country": "United Arab Emirates"
+                  },
+                  {
+                    "code": "AG",
+                    "country": "Antigua and Barbuda"
+                  },
+                  {
+                    "code": "AL",
+                    "country": "Albania"
+                  },
+                  {
+                    "code": "AO",
+                    "country": "Angola"
+                  },
+                  {
+                    "code": "AR",
+                    "country": "Argentina"
+                  },
+                  {
+                    "code": "AS",
+                    "country": "American Samoa"
+                  },
+                  {
+                    "code": "AU",
+                    "country": "Australia"
+                  },
+                  {
+                    "code": "AW",
+                    "country": "Aruba"
+                  },
+                  {
+                    "code": "BB",
+                    "country": "Barbados"
+                  },
+                  {
+                    "code": "BD",
+                    "country": "Bangladesh"
+                  },
+                  {
+                    "code": "BE",
+                    "country": "Belgium"
+                  },
+                  {
+                    "code": "BG",
+                    "country": "Bulgaria"
+                  },
+                  {
+                    "code": "BH",
+                    "country": "Bahrain"
+                  },
+                  {
+                    "code": "BJ",
+                    "country": "Benin"
+                  },
+                  {
+                    "code": "BL",
+                    "country": "Saint Barthélemy"
+                  },
+                  {
+                    "code": "BN",
+                    "country": "Brunei"
+                  },
+                  {
+                    "code": "BR",
+                    "country": "Brazil"
+                  },
+                  {
+                    "code": "BS",
+                    "country": "Bahamas"
+                  },
+                  {
+                    "code": "BZ",
+                    "country": "Belize"
+                  },
+                  {
+                    "code": "CA",
+                    "country": "Canada"
+                  },
+                  {
+                    "code": "CD",
+                    "country": "DR Congo"
+                  },
+                  {
+                    "code": "CG",
+                    "country": "Congo"
+                  },
+                  {
+                    "code": "CI",
+                    "country": "Côte d'Ivoire"
+                  },
+                  {
+                    "code": "CL",
+                    "country": "Chile"
+                  },
+                  {
+                    "code": "CM",
+                    "country": "Cameroon"
+                  },
+                  {
+                    "code": "CN",
+                    "country": "China"
+                  },
+                  {
+                    "code": "CO",
+                    "country": "Colombia"
+                  },
+                  {
+                    "code": "CR",
+                    "country": "Costa Rica"
+                  },
+                  {
+                    "code": "CU",
+                    "country": "Cuba"
+                  },
+                  {
+                    "code": "CV",
+                    "country": "Cabo Verde"
+                  },
+                  {
+                    "code": "CW",
+                    "country": "Curaçao"
+                  },
+                  {
+                    "code": "CY",
+                    "country": "Cyprus"
+                  },
+                  {
+                    "code": "DE",
+                    "country": "Germany"
+                  },
+                  {
+                    "code": "DJ",
+                    "country": "Djibouti"
+                  },
+                  {
+                    "code": "DK",
+                    "country": "Denmark"
+                  },
+                  {
+                    "code": "DM",
+                    "country": "Dominica"
+                  },
+                  {
+                    "code": "DO",
+                    "country": "Dominican Republic"
+                  },
+                  {
+                    "code": "DZ",
+                    "country": "Algeria"
+                  },
+                  {
+                    "code": "EC",
+                    "country": "Ecuador"
+                  },
+                  {
+                    "code": "EE",
+                    "country": "Estonia"
+                  },
+                  {
+                    "code": "EG",
+                    "country": "Egypt"
+                  },
+                  {
+                    "code": "ES",
+                    "country": "Spain"
+                  },
+                  {
+                    "code": "FI",
+                    "country": "Finland"
+                  },
+                  {
+                    "code": "FJ",
+                    "country": "Fiji"
+                  },
+                  {
+                    "code": "FO",
+                    "country": "Faroe Islands"
+                  },
+                  {
+                    "code": "FR",
+                    "country": "France"
+                  },
+                  {
+                    "code": "GA",
+                    "country": "Gabon"
+                  },
+                  {
+                    "code": "GB",
+                    "country": "United Kingdom"
+                  },
+                  {
+                    "code": "GD",
+                    "country": "Grenada"
+                  },
+                  {
+                    "code": "GE",
+                    "country": "Georgia"
+                  },
+                  {
+                    "code": "GF",
+                    "country": "French Guiana"
+                  },
+                  {
+                    "code": "GH",
+                    "country": "Ghana"
+                  },
+                  {
+                    "code": "GI",
+                    "country": "Gibraltar"
+                  },
+                  {
+                    "code": "GM",
+                    "country": "Gambia"
+                  },
+                  {
+                    "code": "GN",
+                    "country": "Guinea"
+                  },
+                  {
+                    "code": "GP",
+                    "country": "Guadeloupe"
+                  },
+                  {
+                    "code": "GQ",
+                    "country": "Equatorial Guinea"
+                  },
+                  {
+                    "code": "GR",
+                    "country": "Greece"
+                  },
+                  {
+                    "code": "GT",
+                    "country": "Guatemala"
+                  },
+                  {
+                    "code": "GU",
+                    "country": "Guam"
+                  },
+                  {
+                    "code": "GW",
+                    "country": "Guinea-Bissau"
+                  },
+                  {
+                    "code": "GY",
+                    "country": "Guyana"
+                  },
+                  {
+                    "code": "HK",
+                    "country": "Hong Kong"
+                  },
+                  {
+                    "code": "HN",
+                    "country": "Honduras"
+                  },
+                  {
+                    "code": "HR",
+                    "country": "Croatia"
+                  },
+                  {
+                    "code": "HT",
+                    "country": "Haiti"
+                  },
+                  {
+                    "code": "ID",
+                    "country": "Indonesia"
+                  },
+                  {
+                    "code": "IE",
+                    "country": "Ireland"
+                  },
+                  {
+                    "code": "IL",
+                    "country": "Israel"
+                  },
+                  {
+                    "code": "IN",
+                    "country": "India"
+                  },
+                  {
+                    "code": "IQ",
+                    "country": "Iraq"
+                  },
+                  {
+                    "code": "IS",
+                    "country": "Iceland"
+                  },
+                  {
+                    "code": "IT",
+                    "country": "Italy"
+                  },
+                  {
+                    "code": "JM",
+                    "country": "Jamaica"
+                  },
+                  {
+                    "code": "JO",
+                    "country": "Jordan"
+                  },
+                  {
+                    "code": "JP",
+                    "country": "Japan"
+                  },
+                  {
+                    "code": "KE",
+                    "country": "Kenya"
+                  },
+                  {
+                    "code": "KH",
+                    "country": "Cambodia"
+                  },
+                  {
+                    "code": "KM",
+                    "country": "Comoros"
+                  },
+                  {
+                    "code": "KN",
+                    "country": "Saint Kitts and Nevis"
+                  },
+                  {
+                    "code": "KR",
+                    "country": "South Korea"
+                  },
+                  {
+                    "code": "KW",
+                    "country": "Kuwait"
+                  },
+                  {
+                    "code": "KY",
+                    "country": "Cayman Islands"
+                  },
+                  {
+                    "code": "LB",
+                    "country": "Lebanon"
+                  },
+                  {
+                    "code": "LC",
+                    "country": "Saint Lucia"
+                  },
+                  {
+                    "code": "LK",
+                    "country": "Sri Lanka"
+                  },
+                  {
+                    "code": "LR",
+                    "country": "Liberia"
+                  },
+                  {
+                    "code": "LT",
+                    "country": "Lithuania"
+                  },
+                  {
+                    "code": "LV",
+                    "country": "Latvia"
+                  },
+                  {
+                    "code": "LY",
+                    "country": "Libya"
+                  },
+                  {
+                    "code": "MA",
+                    "country": "Morocco"
+                  },
+                  {
+                    "code": "ME",
+                    "country": "Montenegro"
+                  },
+                  {
+                    "code": "MG",
+                    "country": "Madagascar"
+                  },
+                  {
+                    "code": "MM",
+                    "country": "Myanmar"
+                  },
+                  {
+                    "code": "MP",
+                    "country": "Northern Mariana Islands"
+                  },
+                  {
+                    "code": "MQ",
+                    "country": "Martinique"
+                  },
+                  {
+                    "code": "MR",
+                    "country": "Mauritania"
+                  },
+                  {
+                    "code": "MT",
+                    "country": "Malta"
+                  },
+                  {
+                    "code": "MU",
+                    "country": "Mauritius"
+                  },
+                  {
+                    "code": "MV",
+                    "country": "Maldives"
+                  },
+                  {
+                    "code": "MX",
+                    "country": "Mexico"
+                  },
+                  {
+                    "code": "MY",
+                    "country": "Malaysia"
+                  },
+                  {
+                    "code": "MZ",
+                    "country": "Mozambique"
+                  },
+                  {
+                    "code": "NA",
+                    "country": "Namibia"
+                  },
+                  {
+                    "code": "NC",
+                    "country": "New Caledonia"
+                  },
+                  {
+                    "code": "NG",
+                    "country": "Nigeria"
+                  },
+                  {
+                    "code": "NI",
+                    "country": "Nicaragua"
+                  },
+                  {
+                    "code": "NL",
+                    "country": "Netherlands"
+                  },
+                  {
+                    "code": "NO",
+                    "country": "Norway"
+                  },
+                  {
+                    "code": "NZ",
+                    "country": "New Zealand"
+                  },
+                  {
+                    "code": "OM",
+                    "country": "Oman"
+                  },
+                  {
+                    "code": "PA",
+                    "country": "Panama"
+                  },
+                  {
+                    "code": "PE",
+                    "country": "Peru"
+                  },
+                  {
+                    "code": "PF",
+                    "country": "French Polynesia"
+                  },
+                  {
+                    "code": "PG",
+                    "country": "Papua New Guinea"
+                  },
+                  {
+                    "code": "PH",
+                    "country": "Philippines"
+                  },
+                  {
+                    "code": "PK",
+                    "country": "Pakistan"
+                  },
+                  {
+                    "code": "PL",
+                    "country": "Poland"
+                  },
+                  {
+                    "code": "PR",
+                    "country": "Puerto Rico"
+                  },
+                  {
+                    "code": "PT",
+                    "country": "Portugal"
+                  },
+                  {
+                    "code": "PW",
+                    "country": "Palau"
+                  },
+                  {
+                    "code": "PY",
+                    "country": "Paraguay"
+                  },
+                  {
+                    "code": "QA",
+                    "country": "Qatar"
+                  },
+                  {
+                    "code": "RE",
+                    "country": "Réunion"
+                  },
+                  {
+                    "code": "RO",
+                    "country": "Romania"
+                  },
+                  {
+                    "code": "RU",
+                    "country": "Russia"
+                  },
+                  {
+                    "code": "SA",
+                    "country": "Saudi Arabia"
+                  },
+                  {
+                    "code": "SB",
+                    "country": "Solomon Islands"
+                  },
+                  {
+                    "code": "SC",
+                    "country": "Seychelles"
+                  },
+                  {
+                    "code": "SD",
+                    "country": "Sudan"
+                  },
+                  {
+                    "code": "SE",
+                    "country": "Sweden"
+                  },
+                  {
+                    "code": "SG",
+                    "country": "Singapore"
+                  },
+                  {
+                    "code": "SI",
+                    "country": "Slovenia"
+                  },
+                  {
+                    "code": "SL",
+                    "country": "Sierra Leone"
+                  },
+                  {
+                    "code": "SN",
+                    "country": "Senegal"
+                  },
+                  {
+                    "code": "SO",
+                    "country": "Somalia"
+                  },
+                  {
+                    "code": "SR",
+                    "country": "Suriname"
+                  },
+                  {
+                    "code": "ST",
+                    "country": "Sao Tome and Principe"
+                  },
+                  {
+                    "code": "SV",
+                    "country": "El Salvador"
+                  },
+                  {
+                    "code": "SX",
+                    "country": "Sint Maarten"
+                  },
+                  {
+                    "code": "SY",
+                    "country": "Syria"
+                  },
+                  {
+                    "code": "TG",
+                    "country": "Togo"
+                  },
+                  {
+                    "code": "TH",
+                    "country": "Thailand"
+                  },
+                  {
+                    "code": "TL",
+                    "country": "Timor-Leste"
+                  },
+                  {
+                    "code": "TN",
+                    "country": "Tunisia"
+                  },
+                  {
+                    "code": "TO",
+                    "country": "Tonga"
+                  },
+                  {
+                    "code": "TR",
+                    "country": "Türkiye"
+                  },
+                  {
+                    "code": "TT",
+                    "country": "Trinidad and Tobago"
+                  },
+                  {
+                    "code": "TW",
+                    "country": "Taiwan"
+                  },
+                  {
+                    "code": "TZ",
+                    "country": "Tanzania"
+                  },
+                  {
+                    "code": "UA",
+                    "country": "Ukraine"
+                  },
+                  {
+                    "code": "US",
+                    "country": "United States"
+                  },
+                  {
+                    "code": "UY",
+                    "country": "Uruguay"
+                  },
+                  {
+                    "code": "VC",
+                    "country": "Saint Vincent and the Grenadines"
+                  },
+                  {
+                    "code": "VE",
+                    "country": "Venezuela"
+                  },
+                  {
+                    "code": "VG",
+                    "country": "British Virgin Islands"
+                  },
+                  {
+                    "code": "VI",
+                    "country": "US Virgin Islands"
+                  },
+                  {
+                    "code": "VN",
+                    "country": "Vietnam"
+                  },
+                  {
+                    "code": "VU",
+                    "country": "Vanuatu"
+                  },
+                  {
+                    "code": "WS",
+                    "country": "Samoa"
+                  },
+                  {
+                    "code": "YE",
+                    "country": "Yemen"
+                  },
+                  {
+                    "code": "YT",
+                    "country": "Mayotte"
+                  },
+                  {
+                    "code": "ZA",
+                    "country": "South Africa"
+                  }
+                ]
+              },
+              "key": "code",
+              "fields": [
+                "country"
+              ]
+            },
+            "default": null
+          },
+          {
+            "calculate": "datum.country ? datum.country : datum.code",
+            "as": "country"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "terminals",
+            "type": "quantitative",
+            "axis": {
+              "title": "Port terminals listed",
+              "format": "d"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal",
+              "title": "Country"
+            },
+            {
+              "field": "terminals",
+              "type": "quantitative",
+              "title": "Terminals"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

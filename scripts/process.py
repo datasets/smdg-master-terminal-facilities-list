@@ -198,6 +198,8 @@ def update_datapackage(version_date, csv_date):
                 }
             ]
 
+        update_page_text(datapackage, f'data/{file_name}.csv')
+
         # Write updated datapackage
         with open(dpfile, 'w', encoding='utf-8') as f:
             json.dump(datapackage, f, indent=2, ensure_ascii=False)
@@ -206,6 +208,49 @@ def update_datapackage(version_date, csv_date):
 
     except Exception as e:
         print(f"Error updating datapackage.json: {e}")
+
+PLAIN_NAMES = {
+    'KR': 'South Korea', 'KP': 'North Korea', 'TW': 'Taiwan', 'VN': 'Vietnam',
+    'IR': 'Iran', 'RU': 'Russia', 'SY': 'Syria', 'TZ': 'Tanzania', 'VE': 'Venezuela',
+    'BO': 'Bolivia', 'MD': 'Moldova', 'LA': 'Laos', 'BN': 'Brunei',
+    'CD': 'DR Congo', 'FM': 'Micronesia', 'PS': 'Palestine', 'SX': 'Sint Maarten',
+    'VG': 'British Virgin Islands', 'VI': 'US Virgin Islands',
+}
+
+
+def say(n):
+    """Round a count the way a person says it."""
+    if n < 200:
+        return f"{n:,}"
+    return f"about {int(round(n, -1)):,}"
+
+
+def update_page_text(datapackage, csv_path):
+    """Rewrite the page description and lead chart title from the data."""
+    df = pd.read_csv(csv_path, encoding='utf-8', dtype=str)
+    codes = df['UNLOCODE'].dropna().str.strip()
+    countries = codes.str[:2]
+    counts = countries.value_counts()
+    names = {}
+    view = (datapackage.get('views') or [{}])[0]
+    for tr in view.get('spec', {}).get('transform', []):
+        if 'lookup' in tr:
+            names = {v['code']: v['country'] for v in tr['from']['data']['values']}
+    def name(c):
+        return names.get(c, PLAIN_NAMES.get(c, c))
+    def prose(c):
+        n = name(c)
+        return 'the ' + n if n.startswith(('United', 'Netherlands', 'Philippines')) else n
+    top = counts.index[:3]
+    datapackage['description'] = (
+        f"{prose(top[0])[:1].upper() + prose(top[0])[1:]} has {counts.iloc[0]:,} port terminals listed, more than any other country, "
+        f"ahead of {prose(top[1])} ({counts.iloc[1]:,}) and {prose(top[2])} ({counts.iloc[2]:,}). "
+        f"The list gives codes for {say(len(df))} terminals at {say(codes.nunique()).replace('about ', '')} ports in "
+        f"{countries.nunique()} countries and territories, used with UN/LOCODE in shipping messages; it is maintained by SMDG."
+    )
+    if view:
+        view['title'] = f"{prose(top[0])[:1].upper() + prose(top[0])[1:]} has more port terminals than any other country"
+
 
 def clean_up(temp_file):
     """Clean up temporary files"""

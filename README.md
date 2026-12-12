@@ -2,6 +2,8 @@
 
 # SMDG Terminal Code List
 
+Japan has 110 port terminals listed, more than any other country, ahead of China (88) and the United States (78). The list gives codes for about 1,260 terminals at 740 ports in 163 countries and territories, used with UN/LOCODE in shipping messages; it is maintained by SMDG.
+
 List maintained by the [SMDG Secretariat](http://smdg.org/) to specify the port terminal facilities in UN/EDIFACT messages. The list is directly linked with the UN/LOCODE codelist (see [data package](http://data.okfn.org/data/core/un-locode))
 
 ## Data Source
