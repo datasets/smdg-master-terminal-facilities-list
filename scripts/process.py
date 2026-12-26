@@ -33,24 +33,16 @@ new_headers = [
 
 def get_latest_commit_date():
     """Get the latest commit date from GitHub API"""
-    try:
-        response = requests.get(github_api_url)
-        if response.status_code == 200:
-            data = response.json()
-            if data:
-                commit_date = data[0]['commit']['committer']['date']
-                return commit_date[:10]  # Return only YYYY-MM-DD
-    except Exception as e:
-        print(f"Error fetching GitHub data: {e}")
-    return None
+    response = requests.get(github_api_url, timeout=60)
+    response.raise_for_status()
+    data = response.json()
+    if not data:
+        raise SystemExit("SMDG's list has no commits at the expected path: has the file moved?")
+    return data[0]['commit']['committer']['date'][:10]  # YYYY-MM-DD
 
 def check_for_updates():
     """Check if there is an update on GitHub"""
     commit_date = get_latest_commit_date()
-    if not commit_date:
-        print("Could not check for updates from GitHub")
-        return None, None
-
     # Read current datapackage.json
     dpfile = 'datapackage.json'
     try:
@@ -76,17 +68,14 @@ def check_for_updates():
 def download_csv():
     """Download the CSV file from GitHub"""
     print(f"Downloading CSV from GitHub...")
-    response = requests.get(github_raw_url)
-    if response.status_code == 200:
-        # Save to temporary file
-        temp_file = file_name + '_temp.csv'
-        with open(temp_file, 'wb') as f:
-            f.write(response.content)
-        print(f"CSV downloaded successfully")
-        return temp_file
-    else:
-        print(f"Failed to download CSV. Status code: {response.status_code}")
-        return None
+    response = requests.get(github_raw_url, timeout=60)
+    response.raise_for_status()
+    # Save to temporary file
+    temp_file = file_name + '_temp.csv'
+    with open(temp_file, 'wb') as f:
+        f.write(response.content)
+    print(f"CSV downloaded successfully")
+    return temp_file
 
 def process_csv(input_file, output_file):
     """Process the CSV file and rename columns"""
@@ -208,6 +197,7 @@ def update_datapackage(version_date, csv_date):
 
     except Exception as e:
         print(f"Error updating datapackage.json: {e}")
+        raise
 
 PLAIN_NAMES = {
     'KR': 'South Korea', 'KP': 'North Korea', 'TW': 'Taiwan', 'VN': 'Vietnam',
