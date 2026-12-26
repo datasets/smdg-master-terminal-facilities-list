@@ -2,9 +2,9 @@
 
 # SMDG Terminal Code List
 
-Japan has 110 port terminals listed, more than any other country, ahead of China (88) and the United States (78). The list gives codes for about 1,260 terminals at 740 ports in 163 countries and territories, used with UN/LOCODE in shipping messages; it is maintained by SMDG.
+Japan has more port terminals listed than any other country, ahead of China and the United States. The list gives codes for more than 1,200 terminals at more than 700 ports in about 160 countries and territories, used with UN/LOCODE in shipping messages; it is maintained by SMDG.
 
-List maintained by the [SMDG Secretariat](http://smdg.org/) to specify the port terminal facilities in UN/EDIFACT messages. The list is directly linked with the UN/LOCODE codelist (see [data package](http://data.okfn.org/data/core/un-locode))
+List maintained by the [SMDG Secretariat](http://smdg.org/) to specify the port terminal facilities in UN/EDIFACT messages. The list is directly linked with the UN/LOCODE codelist (see [data package](https://datahub.io/core/un-locode))
 
 ## Data Source
 
@@ -12,7 +12,7 @@ This dataset is automatically synced from the official SMDG GitHub repository:
 - **Source**: https://github.com/smdg-org/Terminal-Code-List
 - **File**: SMDG Terminal Code List.csv
 
-The data is updated automatically when changes are pushed to the GitHub repository.
+The data is refreshed every three months.
 
 ## Data Format
 
@@ -22,16 +22,13 @@ The CSV file contains the following columns:
 - **Terminal Code**: Terminal facility code
 - **Terminal Facility Name**: Name of the terminal facility
 - **Terminal Company Name**: Company operating the terminal
-- **Latitude (DMS)**: Latitude in Degrees Minutes Seconds format
-- **Longitude (DMS)**: Longitude in Degrees Minutes Seconds format
-- **Latitude**: Latitude in decimal degrees
-- **Longitude**: Longitude in decimal degrees
 - **Last Change**: Date of last modification
 - **Valid From**: Date when the entry became valid
 - **Valid Until**: Date when the entry expires
 - **Terminal Website**: URL of the terminal's website
 - **Terminal Address**: Physical address of the terminal
 - **Remarks**: Additional notes
+- **Coordinates**: Latitude and longitude in decimal degrees, separated by a comma
 
 ### Example
 
@@ -59,7 +56,7 @@ The script will:
 
 ## Automation
 
-Up-to-date (auto-updates when GitHub source is updated) smdg dataset could be found on the datahub.io: https://datahub.io/core/smdg-master-terminal-facilities-list
+Up-to-date (refreshed every three months) smdg dataset could be found on the datahub.io: https://datahub.io/core/smdg-master-terminal-facilities-list
 
 ## License
 
