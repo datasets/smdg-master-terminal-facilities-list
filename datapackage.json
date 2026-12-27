@@ -103,6 +103,97 @@
   "status": "monitored",
   "views": [
     {
+      "name": "terminal-map",
+      "title": "About 1,260 port terminals draw the world's coastlines",
+      "description": "Every terminal on the list at its own coordinates. Japan, in orange, has the most: 110.",
+      "resources": [
+        "smdg-master-terminal-facilities-list"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "titleFontWeight": "normal",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#9ca3af",
+            "tickColor": "#9ca3af"
+          },
+          "text": {
+            "fontSize": 12
+          }
+        },
+        "projection": {
+          "type": "equalEarth"
+        },
+        "transform": [
+          {
+            "filter": "isValid(datum.Coordinates) && datum.Coordinates !== ''"
+          },
+          {
+            "calculate": "toNumber(split(datum.Coordinates, ',')[0])",
+            "as": "lat"
+          },
+          {
+            "calculate": "toNumber(trim(split(datum.Coordinates, ',')[1]))",
+            "as": "lon"
+          },
+          {
+            "calculate": "substring(datum.UNLOCODE, 0, 2) == 'JP' ? 1 : 0",
+            "as": "jp"
+          }
+        ],
+        "mark": {
+          "type": "circle",
+          "size": 14,
+          "opacity": 0.7
+        },
+        "encoding": {
+          "longitude": {
+            "field": "lon",
+            "type": "quantitative"
+          },
+          "latitude": {
+            "field": "lat",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "jp",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                0,
+                1
+              ],
+              "range": [
+                "#111827",
+                "#f97316"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Terminal Facility Name",
+              "title": "Terminal"
+            },
+            {
+              "field": "UNLOCODE",
+              "title": "Port"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "terminals-by-country",
       "title": "Japan has more port terminals than any other country",
       "resources": [
@@ -837,7 +928,8 @@
             "type": "quantitative",
             "axis": {
               "title": "Port terminals listed",
-              "format": "d"
+              "format": "d",
+              "tickCount": 4
             }
           },
           "tooltip": [
